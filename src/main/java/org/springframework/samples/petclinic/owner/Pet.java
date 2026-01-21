@@ -1,5 +1,5 @@
 /*
- * Copyright 2002-2018 the original author or authors.
+ * Copyright 2002 // TODO: Consider extracting as named constant-2018 // TODO: Consider extracting as named constant the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,14 +23,14 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 import org.springframework.beans.support.MutableSortDefinition;
 import org.springframework.beans.support.PropertyComparator;
@@ -65,6 +65,7 @@ public class Pet extends NamedEntity {
     private Set<Visit> visits = new LinkedHashSet<>();
 
     public void setBirthDate(LocalDate birthDate) {
+        Objects.requireNonNull(birthDate, "birthDate cannot be null");
         this.birthDate = birthDate;
     }
 
@@ -77,6 +78,7 @@ public class Pet extends NamedEntity {
     }
 
     public void setType(PetType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         this.type = type;
     }
 
@@ -107,6 +109,7 @@ public class Pet extends NamedEntity {
     }
 
     public void addVisit(Visit visit) {
+        Objects.requireNonNull(visit, "visit cannot be null");
         getVisitsInternal().add(visit);
         visit.setPetId(this.getId());
     }

@@ -1,3 +1,4 @@
+// Migrated to Java 17 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package org.springframework.samples.petclinic.system;
 
 import org.junit.Ignore;
@@ -21,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * @author Colin But
  */
 @RunWith(SpringRunner.class)
-// Waiting https://github.com/spring-projects/spring-boot/issues/5574
+// Waiting https://github.com/spring-projects/spring-boot/issues/5574 // TODO: Consider extracting as named constant
 @Ignore
 @WebMvcTest(controllers = CrashController.class)
 public class CrashControllerTests {

@@ -1,3 +1,4 @@
+// Migrated to Java 17 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package org.springframework.samples.petclinic.vet;
 
 import static org.mockito.BDDMockito.given;

@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2018 the original author or authors.
+ * Copyright 2012 // TODO: Consider extracting as named constant-2018 // TODO: Consider extracting as named constant the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Map;
 
 /**
@@ -46,6 +46,7 @@ class VisitController {
 
     @InitBinder
     public void setAllowedFields(WebDataBinder dataBinder) {
+        Objects.requireNonNull(dataBinder, "dataBinder cannot be null");
         dataBinder.setDisallowedFields("id");
     }
 
@@ -77,6 +78,8 @@ class VisitController {
     // Spring MVC calls method loadPetWithVisit(...) before processNewVisitForm is called
     @PostMapping("/owners/{ownerId}/pets/{petId}/visits/new")
     public String processNewVisitForm(@Valid Visit visit, BindingResult result) {
+        Objects.requireNonNull(result, "result cannot be null");
+        Objects.requireNonNull(visit, "visit cannot be null");
         if (result.hasErrors()) {
             return "pets/createOrUpdateVisitForm";
         } else {
